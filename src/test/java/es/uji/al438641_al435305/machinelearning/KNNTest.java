@@ -1,7 +1,5 @@
-// TODO: Reemplazar por el nombre de tu paquete
 package es.uji.al438641_al435305.machinelearning;
 
-// TODO: Reemplazar por los imports de tu proyecto
 import es.uji.al438641_al435305.procesarDatos.CSV;
 import es.uji.al438641_al435305.caracteristicas.TableWithLabels;
 
@@ -26,7 +24,7 @@ class KNNTest {
     @BeforeEach
     void setUp() throws IOException, URISyntaxException {
         TableWithLabels iris = new CSV().readTableWithLabels("iris.csv");
-        knn = new KNN();
+        knn = new KNN(new EuclideanDistance());
         knn.train(iris);
     }
 

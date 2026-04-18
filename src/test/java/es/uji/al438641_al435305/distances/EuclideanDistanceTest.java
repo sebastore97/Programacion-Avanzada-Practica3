@@ -1,16 +1,12 @@
-package es.uji.al438641_al435305.distances;// TODO: Remplazar <nombre> por el nombre de tu paquete
+package es.uji.al438641_al435305.distances;
 
-<nombre>;
-
-// TODO: Pon los imports especificos a tu proyecto
-
-
+import es.uji.al438641_al435305.machinelearning.Distance;
+import es.uji.al438641_al435305.machinelearning.EuclideanDistance;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-
 import java.util.List;
 import java.util.stream.Stream;
 

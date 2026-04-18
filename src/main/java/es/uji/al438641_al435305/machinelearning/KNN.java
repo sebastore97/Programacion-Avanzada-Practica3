@@ -6,6 +6,11 @@ import java.util.List;
 
 public class KNN implements Algorithm<TableWithLabels, List<Double>, Integer> {
     private TableWithLabels dataTraining;
+    private Distance distance;
+
+    public KNN (Distance distance) {
+        this.distance = distance;
+    }
 
     @Override
     public void train(TableWithLabels data) {
@@ -16,20 +21,25 @@ public class KNN implements Algorithm<TableWithLabels, List<Double>, Integer> {
         return this.dataTraining;
     }
 
+    public Distance getDistance() {
+        return this.distance;
+    }
+
     @Override
     public Integer estimate(List<Double> sample) {
+        Distance distance = this.getDistance();
         TableWithLabels dataTraining = this.getDataTraining();
         int totalSamples = dataTraining.getRowCount();
 
         RowWithLabel rowFirst = dataTraining.getRowAt(0);
-        double lowestDistance = EuclideanDistance.calculateEuclideanDistance(rowFirst.getData(), sample);
+        double lowestDistance = distance.calculateDistance(rowFirst.getData(), sample);
         String labelLowest = rowFirst.getLabel();
 
         for (int sampleX = 1; sampleX < totalSamples; sampleX++) {
             RowWithLabel row = dataTraining.getRowAt(sampleX);
-            double euclidianDistance = EuclideanDistance.calculateEuclideanDistance(row.getData(), sample);
-            if (euclidianDistance < lowestDistance) {
-                lowestDistance = euclidianDistance;
+            double distanceTypeX = distance.calculateDistance(row.getData(), sample);
+            if (distanceTypeX < lowestDistance) {
+                lowestDistance = distanceTypeX;
                 labelLowest = row.getLabel();
             }
         }

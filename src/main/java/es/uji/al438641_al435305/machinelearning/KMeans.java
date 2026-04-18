@@ -10,10 +10,12 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
     private int numClusters;
     private int numIterations;
     private Random seed;
+    private Distance distance;
 
-    public KMeans(int numClusters, int numIterations, long seed) {
+    public KMeans(int numClusters, int numIterations, long seed, Distance distance) {
         this.numClusters = numClusters;
         this.numIterations = numIterations;
+        this.distance = distance;
         this.seed = new Random(seed);
     }
 
@@ -31,6 +33,10 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
 
     public int getNumIterations() {
         return this.numIterations;
+    }
+
+    public Distance getDistance() {
+        return this.distance;
     }
 
     @Override
@@ -117,14 +123,15 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
 
     @Override
     public Integer estimate(List<Double> sample) {
+        Distance distance = this.getDistance();
         List<List<Double>> centroids = this.getCentroids();
         int position = 0;
-        double lowestDistance = EuclideanDistance.calculateEuclideanDistance(centroids.get(position), sample);
+        double lowestDistance = distance.calculateDistance(centroids.get(position), sample);
 
         for (int i = 1; i < centroids.size(); i++) {
-            double distance = EuclideanDistance.calculateEuclideanDistance(centroids.get(i), sample);
-            if (distance < lowestDistance) {
-                lowestDistance = distance;
+            double distanceTypeX = distance.calculateDistance(centroids.get(i), sample);
+            if (distanceTypeX < lowestDistance) {
+                lowestDistance = distanceTypeX;
                 position = i;
             }
         }

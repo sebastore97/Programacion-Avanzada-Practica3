@@ -1,6 +1,7 @@
 package es.uji.al438641_al435305.demos;
 
 import es.uji.al438641_al435305.machinelearning.Algorithm;
+import es.uji.al438641_al435305.machinelearning.EuclideanDistance;
 import es.uji.al438641_al435305.machinelearning.KNN;
 import es.uji.al438641_al435305.machinelearning.KMeans;
 import es.uji.al438641_al435305.caracteristicas.Table;
@@ -28,8 +29,8 @@ class SongRecSys {
 
         // Algorithms
         Map<String, Algorithm> algorithms = new HashMap<>();
-        algorithms.put("knn",new KNN());
-        algorithms.put("kmeans",new KMeans(15, 200, 4321));
+        algorithms.put("knn",new KNN(new EuclideanDistance()));
+        algorithms.put("kmeans",new KMeans(15, 200, 4321, new EuclideanDistance()));
 
         // Tables
         Map<String, Table> tables = new HashMap<>();

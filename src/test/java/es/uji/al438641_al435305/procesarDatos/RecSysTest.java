@@ -1,10 +1,9 @@
 package es.uji.al438641_al435305.procesarDatos;
 
-// TODO: Pon los imports especificos a tu proyecto
-
 import es.uji.al438641_al435305.caracteristicas.Table;
 import es.uji.al438641_al435305.excepciones.LikedItemNotFoundException;
 import es.uji.al438641_al435305.machinelearning.Algorithm;
+import es.uji.al438641_al435305.machinelearning.EuclideanDistance;
 import es.uji.al438641_al435305.machinelearning.KMeans;
 import es.uji.al438641_al435305.machinelearning.KNN;
 import org.junit.jupiter.api.*;
@@ -52,7 +51,7 @@ class RecSysTest {
             testTable = new CSV().readTableWithLabels(songsFolder + separator + "songs_test.csv");
             testItemNames = readNames(songsFolder + separator + "songs_test_names.csv");
 
-            algorithm = new KNN();
+            algorithm = new KNN(new EuclideanDistance());
             recSys = new RecSys(algorithm);
             recSys.train(trainTable);
             recSys.initialise(testTable, testItemNames);
@@ -97,7 +96,7 @@ class RecSysTest {
             testTable = new CSV().readTableWithLabels(songsFolder + separator + "songs_test_withoutnames.csv");
             testItemNames = readNames(songsFolder + separator + "songs_test_names.csv");
 
-            algorithm = new KMeans(numClusters, numIterations, seed);
+            algorithm = new KMeans(numClusters, numIterations, seed, new EuclideanDistance());
             recSys = new RecSys(algorithm);
             recSys.train(trainTable);
             recSys.initialise(testTable, testItemNames);
