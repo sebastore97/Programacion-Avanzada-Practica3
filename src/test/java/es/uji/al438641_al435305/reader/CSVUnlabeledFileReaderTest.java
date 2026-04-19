@@ -1,13 +1,10 @@
-package es.uji.al438641_al435305.reader;// TODO: Remplazar <nombre> por el nombre de tu paquete
+package es.uji.al438641_al435305.reader;
 
-<nombre>;
-
-// TODO: Pon los imports especificos a tu proyecto
-
+import es.uji.al438641_al435305.caracteristicas.Table;
+import es.uji.al438641_al435305.procesarDatos.CSVUnlabeledFileReader;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;

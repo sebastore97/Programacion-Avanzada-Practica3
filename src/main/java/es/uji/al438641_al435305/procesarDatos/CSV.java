@@ -12,10 +12,10 @@ import java.util.Scanner;
 
 public class CSV {
     public Table readTable(String nombreFichero) throws IOException, URISyntaxException {
-        String rutaFichero = getClass().getClassLoader().getResource(nombreFichero).toURI().getPath();
-        File fichero = new File(rutaFichero);
+        String routeFile = getClass().getClassLoader().getResource(nombreFichero).toURI().getPath();
+        File file = new File(routeFile);
 
-        try (Scanner sc = new Scanner(fichero)) {
+        try (Scanner sc = new Scanner(file)) {
             String header = sc.nextLine();
             String[] headerElements = header.split(",");
             List<String> attributes = new ArrayList<>();
@@ -42,10 +42,10 @@ public class CSV {
     }
 
     public TableWithLabels readTableWithLabels(String nombreFichero) throws IOException, URISyntaxException {
-        String rutaFichero = getClass().getClassLoader().getResource(nombreFichero).toURI().getPath();
-        File fichero = new File(rutaFichero);
+        String routeFile = getClass().getClassLoader().getResource(nombreFichero).toURI().getPath();
+        File file = new File(routeFile);
 
-        try (Scanner sc = new Scanner(fichero)) {
+        try (Scanner sc = new Scanner(file)) {
             String header = sc.nextLine();
             String[] headerElements = header.split(",");
             List<String> attributes = new ArrayList<>();

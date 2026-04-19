@@ -37,9 +37,9 @@ public class KNN implements Algorithm<TableWithLabels, List<Double>, Integer> {
 
         for (int sampleX = 1; sampleX < totalSamples; sampleX++) {
             RowWithLabel row = dataTraining.getRowAt(sampleX);
-            double distanceTypeX = distance.calculateDistance(row.getData(), sample);
-            if (distanceTypeX < lowestDistance) {
-                lowestDistance = distanceTypeX;
+            double distanceI = distance.calculateDistance(row.getData(), sample);
+            if (distanceI < lowestDistance) {
+                lowestDistance = distanceI;
                 labelLowest = row.getLabel();
             }
         }

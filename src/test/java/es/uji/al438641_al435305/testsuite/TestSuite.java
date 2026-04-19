@@ -10,7 +10,8 @@ import org.junit.platform.suite.api.SuiteDisplayName;
 @SelectPackages({
         "es.uji.al438641_al435305.machinelearning",
         "es.uji.al438641_al435305.procesarDatos",
-        "es.uji.al438641_al435305.caracteristicas"
+        "es.uji.al438641_al435305.caracteristicas",
+        "es.uji.al438641_al435305.reader"
 })
 @IncludeClassNamePatterns(".*Test")
 public class TestSuite {

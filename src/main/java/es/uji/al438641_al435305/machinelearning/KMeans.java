@@ -129,9 +129,9 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
         double lowestDistance = distance.calculateDistance(centroids.get(position), sample);
 
         for (int i = 1; i < centroids.size(); i++) {
-            double distanceTypeX = distance.calculateDistance(centroids.get(i), sample);
-            if (distanceTypeX < lowestDistance) {
-                lowestDistance = distanceTypeX;
+            double distanceI = distance.calculateDistance(centroids.get(i), sample);
+            if (distanceI < lowestDistance) {
+                lowestDistance = distanceI;
                 position = i;
             }
         }
