@@ -5,8 +5,7 @@ import es.uji.al438641_al435305.machinelearning.EuclideanDistance;
 import es.uji.al438641_al435305.machinelearning.KNN;
 import es.uji.al438641_al435305.machinelearning.KMeans;
 import es.uji.al438641_al435305.caracteristicas.Table;
-import es.uji.al438641_al435305.procesarDatos.CSV;
-import es.uji.al438641_al435305.procesarDatos.RecSys;
+import es.uji.al438641_al435305.procesar_datos.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -34,11 +33,10 @@ class SongRecSys {
 
         // Tables
         Map<String, Table> tables = new HashMap<>();
-        String [] stages = {"train", "test"};
-        CSV csv = new CSV();
+        String[] stages = {"train", "test"};
         for (String stage : stages) {
-            tables.put("knn" + stage, csv.readTableWithLabels(filenames.get("knn" + stage)));
-            tables.put("kmeans" + stage, csv.readTable(filenames.get("kmeans" + stage)));
+            tables.put("knn" + stage, new CSVLabeledFileReader(filenames.get("knn" + stage)).readTableFromSource());
+            tables.put("kmeans" + stage, new CSVUnlabeledFileReader(filenames.get("kmeans" + stage)).readTableFromSource());
         }
 
         // Names of items

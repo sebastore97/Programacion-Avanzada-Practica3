@@ -3,7 +3,7 @@ package es.uji.al438641_al435305.machinelearning;
 
 import es.uji.al438641_al435305.caracteristicas.TableWithLabels;
 import es.uji.al438641_al435305.excepciones.InvalidClusterNumberException;
-import es.uji.al438641_al435305.procesarDatos.CSV;
+import es.uji.al438641_al435305.procesar_datos.CSV;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

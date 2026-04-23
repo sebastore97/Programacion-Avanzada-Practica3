@@ -1,4 +1,4 @@
-package es.uji.al438641_al435305.procesarDatos;
+package es.uji.al438641_al435305.procesar_datos;
 
 import es.uji.al438641_al435305.caracteristicas.Table;
 import java.io.File;
@@ -6,7 +6,7 @@ import java.io.FileNotFoundException;
 import java.net.URISyntaxException;
 import java.util.Scanner;
 
-public abstract class FileReader<T extends Table> extends ReaderTemplate<T> { // TODO preguntar por que esta clase se tiene que declarar como abstracta
+public abstract class FileReader<T extends Table> extends ReaderTemplate<T> {
     protected Scanner scanner;
 
     public FileReader(T table, String sourceName) {

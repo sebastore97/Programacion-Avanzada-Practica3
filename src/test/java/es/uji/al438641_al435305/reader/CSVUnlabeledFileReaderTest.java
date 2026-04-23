@@ -1,7 +1,7 @@
 package es.uji.al438641_al435305.reader;
 
 import es.uji.al438641_al435305.caracteristicas.Table;
-import es.uji.al438641_al435305.procesarDatos.CSVUnlabeledFileReader;
+import es.uji.al438641_al435305.procesar_datos.CSVUnlabeledFileReader;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

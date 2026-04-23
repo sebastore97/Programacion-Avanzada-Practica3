@@ -3,7 +3,7 @@ package es.uji.al438641_al435305.reader;
 // TODO: Pon los imports especificos a tu proyecto
 
 import es.uji.al438641_al435305.caracteristicas.TableWithLabels;
-import es.uji.al438641_al435305.procesarDatos.CSVLabeledFileReader;
+import es.uji.al438641_al435305.procesar_datos.CSVLabeledFileReader;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

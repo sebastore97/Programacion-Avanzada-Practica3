@@ -9,21 +9,21 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
     private List<List<Double>> centroids = new ArrayList<>(); // Lista de centroides (puntos centrales) de cada cluster que contienen los puntos más próximos a cada centroide
     private int numClusters;
     private int numIterations;
-    private Random seed;
+    private Random randomNumberGenerator;
     private Distance distance;
 
     public KMeans(int numClusters, int numIterations, long seed, Distance distance) {
         this.numClusters = numClusters;
         this.numIterations = numIterations;
         this.distance = distance;
-        this.seed = new Random(seed);
+        this.randomNumberGenerator = new Random(seed);
     }
 
-    public Table getDataTraining() {
+    private Table getDataTraining() {
         return this.dataTraining;
     }
 
-    public List<List<Double>> getCentroids() {
+    private List<List<Double>> getCentroids() {
         return this.centroids;
     }
 
@@ -66,7 +66,7 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
         Set<Integer> indexCentroids = new HashSet<>();
 
         while (this.getCentroids().size() < this.getNumClusters()) {
-            int index = this.seed.nextInt(this.getDataTraining().getRowCount());
+            int index = this.randomNumberGenerator.nextInt(this.getDataTraining().getRowCount());
             if (indexCentroids.add(index))
                 this.getCentroids().add(this.getDataTraining().getRowAt(index).getData());
         }
@@ -74,9 +74,8 @@ public class KMeans implements Algorithm<Table, List<Double>, Integer> {
 
     private void assignPointsToClusters(List<List<List<Double>>> clusterList) {
         for (int x = 0; x < this.getDataTraining().getRowCount(); x++) {
-            List<Double> point = new ArrayList<>(this.getDataTraining().getRowAt(x).getData());
-            int id = this.estimate(point);
-            clusterList.get(id).add(point);
+            int id = this.estimate(this.getDataTraining().getRowAt(x).getData());
+            clusterList.get(id).add(this.getDataTraining().getRowAt(x).getData());
         }
     }
 

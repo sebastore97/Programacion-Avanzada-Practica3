@@ -1,4 +1,4 @@
-package es.uji.al438641_al435305.procesarDatos;
+package es.uji.al438641_al435305.procesar_datos;
 
 import es.uji.al438641_al435305.caracteristicas.Row;
 import es.uji.al438641_al435305.caracteristicas.RowWithLabel;

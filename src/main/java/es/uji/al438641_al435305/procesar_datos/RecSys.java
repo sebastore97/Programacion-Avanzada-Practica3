@@ -1,4 +1,4 @@
-package es.uji.al438641_al435305.procesarDatos;
+package es.uji.al438641_al435305.procesar_datos;
 
 import es.uji.al438641_al435305.caracteristicas.Table;
 import es.uji.al438641_al435305.excepciones.LikedItemNotFoundException;
@@ -11,11 +11,11 @@ public class RecSys {
     private List<String> names;
     private List<Integer> clusterAssignments;
 
-    public RecSys(Algorithm<? extends Table, List<Double>, Integer> algorithm) {
+    public RecSys(Algorithm algorithm) {
         this.algorithm = algorithm;
     }
 
-    public Algorithm<? extends Table, List<Double>, Integer> getAlgorithm() {
+    private Algorithm getAlgorithm() {
         return this.algorithm;
     }
 
@@ -23,7 +23,7 @@ public class RecSys {
         return this.names;
     }
 
-    public List<Integer> getClusterAssignments() {
+    private List<Integer> getClusterAssignments() {
         return this.clusterAssignments;
     }
 
@@ -36,15 +36,15 @@ public class RecSys {
     }
 
     public void train (Table trainData) {
-        ((Algorithm<Table, List<Double>, Integer>) this.getAlgorithm()).train(trainData);
+        this.getAlgorithm().train(trainData);
     }
 
     public void initialise(Table testData, List<String> testItemsNames) {
-        Algorithm<Table, List<Double>, Integer> alg = (Algorithm<Table, List<Double>, Integer>) this.getAlgorithm();
+        Algorithm alg = this.getAlgorithm();
         List<Integer> estimations = new ArrayList<>();
 
         for (int row = 0 ; row < testData.getRowCount(); row++)
-            estimations.add(alg.estimate(testData.getRowAt(row).getData()));
+            estimations.add((Integer) alg.estimate(testData.getRowAt(row).getData()));
 
         this.setNames(testItemsNames);
         this.setClusterAssignments(estimations);

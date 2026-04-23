@@ -1,6 +1,6 @@
 package es.uji.al438641_al435305.machinelearning;
 
-import es.uji.al438641_al435305.procesarDatos.CSV;
+import es.uji.al438641_al435305.procesar_datos.CSV;
 import es.uji.al438641_al435305.caracteristicas.TableWithLabels;
 
 import org.junit.jupiter.api.AfterEach;

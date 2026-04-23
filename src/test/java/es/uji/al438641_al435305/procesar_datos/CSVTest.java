@@ -1,5 +1,5 @@
 // TODO: Reemplazar por el nombre de tu paquete
-package es.uji.al438641_al435305.procesarDatos;
+package es.uji.al438641_al435305.procesar_datos;
 
 // TODO: Reemplazar por los imports de tu proyecto
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,8 +14,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class CSVTest {
 
